@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Top 10 at the Mollie x OpenAI hackathon in Paris | Stefano van Tongeren</title>
+<meta name="description" content="Launch Day Paris, the Mollie x OpenAI hackathon: two students at their first hackathon built Proof, a no-show deposit on Mollie, and finished in the top 10 of about 70 teams.">
+<meta name="author" content="Stefano van Tongeren">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<script>try{var t=localStorage.getItem('0xsurgeon:theme');if(t==='night')document.documentElement.setAttribute('data-theme','dark');else if(t==='day')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
+<link rel="canonical" href="https://stongeren.github.io/writeups/launch-day/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Top 10 at the Mollie x OpenAI hackathon in Paris">
+<meta property="og:description" content="Our first hackathon: Launch Day Paris, by Mollie and OpenAI. 250 people signed up, about 100 came. So we built the fix on the spot: Proof, a no-show deposit on Mollie.">
+<meta property="og:url" content="https://stongeren.github.io/writeups/launch-day/">
+<meta property="og:image" content="https://stongeren.github.io/writeups/launch-day/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@500&display=swap">
+<style>
+/* A day out, told in photos. Same paper and ink as the CV; the one colour is the blue of the team shirts. */
+:root{
+  --paper:#f4f1ea; --sheet:#fbfaf6; --ink:#15161a; --muted:#625f58; --faint:#8f8c84; --rule:#dcd7cb;
+  --blue:#2b3fd6; --blue-ink:#ffffff; --dim:#cfcabd;
+  --serif:"Instrument Serif",Georgia,serif;
+  --sans:"Geist","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  --mono:"Geist Mono","Cascadia Mono",Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#111216; --sheet:#17181d; --ink:#ecebe5; --muted:#a3a099; --faint:#75736d; --rule:#2a2b31;
+  --blue:#7d8cff; --blue-ink:#0d1030; --dim:#2e2f36; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#111216; --sheet:#17181d; --ink:#ecebe5; --muted:#a3a099; --faint:#75736d; --rule:#2a2b31;
+  --blue:#7d8cff; --blue-ink:#0d1030; --dim:#2e2f36; color-scheme:dark}
+*{box-sizing:border-box}
+html{background:var(--paper)}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17.5px/1.65 var(--sans);-webkit-font-smoothing:antialiased;
+  padding:0 max(16px,env(safe-area-inset-right,0px)) 4rem max(16px,env(safe-area-inset-left,0px))}
+a{color:inherit;text-decoration-color:color-mix(in srgb,currentColor 40%,transparent);text-underline-offset:3px}
+a:hover{color:var(--blue)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:2px}
+img,video{display:block;max-width:100%;height:auto}
+p{margin:0}
+.col{max-width:42rem;margin:0 auto}
+.wide{max-width:68rem;margin:0 auto}
+.mono{font:500 12.5px/1.4 var(--mono);letter-spacing:.01em;color:var(--faint)}
+h1,h2{font-family:var(--serif);font-weight:400;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h1{font-size:clamp(2.6rem,6.4vw,4.6rem);line-height:1}
+h1 em,h2 em{font-style:italic;color:var(--blue)}
+h2{font-size:clamp(1.9rem,3.6vw,2.4rem);line-height:1.1;margin-top:72px}
+.stack>*+*{margin-top:1.05rem}
+
+/* byline */
+.byline{max-width:68rem;margin:0 auto;padding:18px 0 0;display:flex;gap:14px;align-items:center;flex-wrap:wrap;font:500 13px/1.4 var(--mono);color:var(--muted)}
+.byline a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule)}
+.byline a:hover{border-color:currentColor}
+.byline .theme{margin-left:auto;display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;border:1px solid var(--rule);background:var(--sheet);color:var(--ink);font:inherit;cursor:pointer}
+.byline .theme:hover{border-color:var(--muted)}
+.byline .theme svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.byline .theme .sun{display:none} .byline .theme.is-dark .sun{display:inline} .byline .theme.is-dark .moon{display:none}
+@media (max-width:560px){.byline > span{display:none}}
+
+/* masthead */
+header{padding:3rem 0 0}
+.dek{font-size:1.22rem;line-height:1.5;color:var(--muted);max-width:38rem;margin-top:1.2rem;text-wrap:pretty}
+.hero{margin:2.2rem auto 0}
+.hero img{width:100%;border-radius:6px}
+.hero.wide img{aspect-ratio:3/2;object-fit:cover;object-position:50% 70%}
+.hero figcaption,.cap{font-size:14px;color:var(--muted);margin-top:10px}
+
+/* the numbers */
+.readout{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--ink);border-bottom:1px solid var(--rule);margin-top:2.4rem}
+.readout div{padding:16px 16px 20px 0;min-width:0}
+.readout div+div{padding-left:16px;border-left:1px solid var(--rule)}
+.readout b{display:block;font:500 clamp(1.9rem,4vw,2.6rem)/1 var(--sans);letter-spacing:-.03em;font-variant-numeric:tabular-nums} /* sans: the serif's 1 reads as l */
+.readout .hot b{color:var(--blue)}
+.readout span{display:block;font-size:14px;color:var(--muted);margin-top:8px;line-height:1.4}
+@media (max-width:640px){.readout{grid-template-columns:repeat(2,minmax(0,1fr))}.readout div:nth-child(3){border-left:0;padding-left:0}.readout div:nth-child(n+3){border-top:1px solid var(--rule)}}
+
+figure{margin:0}
+.hero{margin:2.2rem auto 0}
+/* 250 signed up, 100 came: one dot per five people */
+.turnout{margin-top:1.8rem;background:var(--sheet);border:1px solid var(--rule);border-radius:8px;padding:20px 22px}
+.dots{display:grid;grid-template-columns:repeat(25,minmax(0,1fr));gap:6px;max-width:34rem}
+.dots i{aspect-ratio:1;border-radius:50%;background:var(--dim)}
+.dots i.came{background:var(--blue)}
+.turnout .dots{max-width:34rem}
+@media (max-width:560px){.dots{grid-template-columns:repeat(10,minmax(0,1fr));gap:7px;max-width:17rem}}
+.turnout .key{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:14px;font-size:14px;color:var(--muted)}
+.turnout .key span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px;background:var(--dim)}
+.turnout .key span.came::before{background:var(--blue)}
+
+/* how Proof works */
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:1.8rem;border-top:2px solid var(--ink)}
+.flow div{padding:16px 18px 18px 0;min-width:0}
+.flow div+div{padding-left:18px;border-left:1px solid var(--rule)}
+.flow .mono{color:var(--blue)}
+.flow b{display:block;font:600 1.15rem/1.25 var(--sans);letter-spacing:-.01em;margin-top:8px}
+.flow p{font-size:15.5px;color:var(--muted);margin-top:6px}
+@media (max-width:640px){.flow{grid-template-columns:1fr}.flow div+div{padding-left:0;border-left:0;border-top:1px solid var(--rule)}}
+.slogan{font:400 clamp(2rem,4.4vw,2.8rem)/1.05 var(--serif);margin-top:2.2rem}
+.slogan em{color:var(--blue)}
+
+.film{margin-top:2rem}
+.film video{width:100%;border-radius:6px;background:#000;aspect-ratio:854/480}
+
+.lessons{list-style:none;margin:1.4rem 0 0;padding:0;counter-reset:l}
+.lessons li{counter-increment:l;display:grid;grid-template-columns:2.4rem 1fr;gap:0 .6rem;padding:14px 0;border-bottom:1px solid var(--rule)}
+.lessons li::before{content:"0" counter(l);font:500 12.5px/2 var(--mono);color:var(--blue)}
+.lessons b{font-weight:600}
+
+.go{display:inline-flex;align-items:center;gap:8px;margin-top:1.4rem;padding:11px 18px;border-radius:6px;background:var(--blue);color:var(--blue-ink);font-weight:600;font-size:15.5px;text-decoration:none}
+.go:hover{color:var(--blue-ink);filter:brightness(1.08)}
+.arr{width:.9em;height:.9em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+
+footer{margin-top:4rem;padding-top:1.4rem;border-top:1px solid var(--ink)}
+.next{display:grid;gap:4px;padding:16px 0;text-decoration:none;border-bottom:1px solid var(--rule)}
+.next b{font:400 1.5rem/1.2 var(--serif)}
+.next:hover b{color:var(--blue)}
+.small{font-size:14px;color:var(--muted);margin-top:1.4rem}
+
+/* the two names on the screen behind us, cut from our own stage photo; they take the ink colour of the theme */
+.brands{display:flex;align-items:center;gap:14px;margin:0 0 18px;color:var(--ink)}
+.brands .logo{height:26px;width:auto;filter:brightness(0)}
+.brands span{font:400 1.4rem/1 var(--serif);color:var(--faint)}
+:root[data-theme="dark"] .brands .logo{filter:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .brands .logo{filter:none}}
+</style>
+</head>
+<body>
+
+<nav class="byline" aria-label="Site">
+  <a href="/cv/">Stefano van Tongeren</a><span>Cyber security student, HvA</span>
+  <button class="theme" type="button" aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="moon" d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/><g class="sun"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M4.9 19.1l1.7-1.7M17.4 6.6l1.7-1.7"/></g></svg><span class="theme-l">Dark</span></button>
+  <a href="/cv/#writing">All writing</a>
+</nav>
+<script>
+(function(){var b=document.querySelector('.byline .theme'),r=document.documentElement;
+function dark(){var a=r.getAttribute('data-theme');return a?a==='dark':matchMedia('(prefers-color-scheme: dark)').matches}
+function paint(){b.querySelector('.theme-l').textContent=dark()?'Light':'Dark';b.classList.toggle('is-dark',dark())}
+b.addEventListener('click',function(){var d=!dark();r.setAttribute('data-theme',d?'dark':'light');try{localStorage.setItem('0xsurgeon:theme',d?'night':'day')}catch(e){}paint()});paint()})();
+</script>
+
+<main>
+<header class="col">
+  <p class="brands" aria-label="Mollie times OpenAI"><img class="logo" src="logo-mollie.png" width="285" height="94" alt="Mollie"><span aria-hidden="true">&times;</span><img class="logo" src="logo-openai.png" width="364" height="100" alt="OpenAI"></p>
+  <p class="mono">Launch Day Paris &middot; the Mollie &times; OpenAI hackathon &middot; 28 November 2026</p>
+  <h1 style="margin-top:14px">Top 10 at the Mollie &times; OpenAI hackathon, our <em>first</em> one</h1>
+  <p class="dek">Mollie and OpenAI brought about 70 teams to Paris to build and launch in a day. Lenny and I travelled there for one reason. We came to win, we built a fix for a problem we could see in the room, and we left with a top 10 finish and a phone full of new contacts.</p>
+</header>
+
+<figure class="hero wide">
+  <img src="stage.jpg" width="1600" height="1200" alt="Stefano, host Boris and Lenny on stage in front of the Launch Day screen with the Mollie and OpenAI logos" fetchpriority="high">
+  <figcaption>On stage with Boris, our host. Left to right: me, Boris, Lenny.</figcaption>
+</figure>
+
+<div class="col">
+  <div class="readout">
+    <div><b>~70</b><span>teams in the room</span></div>
+    <div class="hot"><b>Top 10</b><span>our finish (places 6 to 10)</span></div>
+    <div><b>2</b><span>people in our team</span></div>
+    <div><b>1st</b><span>hackathon for both of us</span></div>
+  </div>
+
+  <div class="stack" style="margin-top:1.8rem">
+    <p>Many of the teams around us in that top 10 were startups that had been building their product for months. We built ours in a few days.</p>
+  </div>
+
+  <h2>The problem was in the room</h2>
+  <div class="stack" style="margin-top:1rem">
+    <p>Around 250 people signed up for the hackathon. About 100 showed up.</p>
+  </div>
+  <figure class="turnout" aria-label="250 people signed up, about 100 came">
+    <div class="dots" id="dots"></div>
+    <div class="key"><span class="came">came (about 100)</span><span>signed up, never came (about 150)</span></div>
+  </figure>
+  <div class="stack" style="margin-top:1.4rem">
+    <p>That is not a Paris problem. It is how free events work. A sign-up costs nothing, so it means nothing. Organisers order food, book rooms and plan the judging for a crowd that never arrives.</p>
+    <p>The brief asked us to build on Mollie. So we asked: what if a sign-up came with a small deposit?</p>
+  </div>
+
+  <h2>What we built: <em>Proof</em></h2>
+  <div class="flow">
+    <div><span class="mono">01 &middot; Sign up</span><b>Reserve with &euro;1</b><p>The deposit goes through Mollie. Nothing leaves your bank account.</p></div>
+    <div><span class="mono">02 &middot; Show up</span><b>Nothing happens</b><p>It is as if you never paid.</p></div>
+    <div><span class="mono">03 &middot; No-show</span><b>The organiser gets it</b><p>The deposit is charged and goes to the organiser. Proof keeps 1%.</p></div>
+  </div>
+  <p class="slogan">RSVPs lie. Deposits <em>don't.</em></p>
+  <div class="stack" style="margin-top:1.4rem">
+    <p>People get a real reason to come. Organisers get a number they can plan around: how many people are actually coming, not how many clicked a button.</p>
+    <p>Every event also gets an official Proof certificate, signed with an HMAC hash so nobody can fake it. Organisers can show it on their own website: "Proof certified".</p>
+  </div>
+  <figure class="film">
+    <video controls preload="none" playsinline poster="proof-film-poster.jpg" width="854" height="480">
+      <source src="proof-film.mp4" type="video/mp4">
+    </video>
+    <figcaption class="cap">The 41-second film we made for the launch. Sound on.</figcaption>
+  </figure>
+  <a class="go" href="https://proof-launchday.vercel.app/" target="_blank" rel="noopener">Try Proof <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg></a>
+
+  <h2>Not only code</h2>
+  <div class="stack" style="margin-top:1rem">
+    <p>During the day, the social media team interviewed us a few times.</p>
+    <p>The best part was the people. A room full of builders who want the same things I want. I left with a phone full of numbers, a stack of new LinkedIn connections and hours of good conversations. It made one thing clear to me: I want to surround myself with people like this much more often.</p>
+  </div>
+</div>
+
+<figure class="hero col" style="margin-top:2rem">
+  <img src="selfie.jpg" width="1600" height="1200" alt="Stefano and Lenny in blue shirts on the balcony of Eugenia School, with the Launch Day screen behind them" loading="lazy">
+  <figcaption>Me and Lenny at Eugenia School, between rounds.</figcaption>
+</figure>
+
+<div class="col">
+  <h2>What I take from it</h2>
+  <ol class="lessons">
+    <li><span><b>Build for the problem you can see.</b> Our best idea came from looking around the room, not from a whiteboard.</span></li>
+    <li><span><b>Listen to the jury.</b> We changed direction in the afternoon after their feedback, and that is the version that made the top 10.</span></li>
+    <li><span><b>Two people is enough</b> if you both ship.</span></li>
+  </ol>
+  <div class="stack" style="margin-top:1.6rem">
+    <p>Boris hosted it brilliantly. For a first hackathon, I would not have wanted it any other way. It will not be the last one.</p>
+  </div>
+
+  <footer>
+    <p class="mono">More writing</p>
+    <a class="next" href="/writeups/ansem-drain/"><span class="mono">Investigation &middot; 25 Nov 2026</span><b>Ansem's drained $2.57M didn't sit still. I traced it to the last coin.</b></a>
+    <p class="small">Built with Lenny Bos. Stack: Next.js, Prisma, Postgres, Mollie and OpenAI, on Vercel. <a href="/cv/">Back to my portfolio</a>.</p>
+  </footer>
+</div>
+</main>
+
+<script>
+(function(){var d=document.getElementById('dots'),h='';for(var i=0;i<50;i++)h+='<i'+(i<20?' class="came"':'')+'></i>';d.innerHTML=h})();
+</script>
+</body>
+</html>
